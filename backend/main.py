@@ -56,7 +56,7 @@ tags = {
     ]
 }
 
-@app.get("/notes/{note_id}")
+@app.get("/notes/{note_id}/")
 async def read_note(note_id: int) -> NoteResponse: # Placeholder
     for n in notes["data"]:
         if n["id"] == note_id: return NoteResponse.model_validate(n)
@@ -79,7 +79,7 @@ async def create_note(note: NoteCreate) -> NoteResponse: # Placeholder
         )
     return res
 
-@app.patch("/notes/{note_id}")
+@app.patch("/notes/{note_id}/")
 async def update_note(note_id: int, note: NoteUpdate) -> NoteResponse: #Placeholder
     time: datetime = datetime.now(timezone.utc)
     for index, n in enumerate(notes["data"]):
@@ -93,7 +93,7 @@ async def update_note(note_id: int, note: NoteUpdate) -> NoteResponse: #Placehol
             return updated_item
     raise HTTPException(404, "Note not found")
 
-@app.delete("/notes/{note_id}")
+@app.delete("/notes/{note_id}/")
 async def delete_note(note_id: int):
     pass # TODO on database integration
 
@@ -101,7 +101,7 @@ async def delete_note(note_id: int):
 async def read_tags() -> TagResponseList: # Placeholder
     return TagResponseList.model_validate(tags)
 
-@app.get("/tags/{tag_id}")
+@app.get("/tags/{tag_id}/")
 async def read_tag(tag_id: int) -> TagResponse: # Placeholder
     for tag in tags["data"]:
         if tag["id"] == tag_id: return TagResponse.model_validate(tag)
@@ -111,7 +111,7 @@ async def read_tag(tag_id: int) -> TagResponse: # Placeholder
 async def create_tag(tag: TagCreate) -> TagResponse: # Placeholder
     return TagResponse(id=1, name=tag.name)
 
-@app.patch("/tags/{tad_id}")
+@app.patch("/tags/{tad_id}/")
 async def update_tag(tag_id: int, tag: TagResponse) -> TagUpdate:
     for index, tag in enumerate(tags["data"]):
         if tag["id"] == tag_id:
@@ -123,6 +123,14 @@ async def update_tag(tag_id: int, tag: TagResponse) -> TagUpdate:
             return updated_item
     raise HTTPException(404, "Tag not found")
 
-@app.delete("/tags/{tag_id}")
+@app.delete("/tags/{tag_id}/")
 async def delete_tag(tag_id: int):
     pass # TODO on database integration
+
+@app.post("/notes/{note_id}/tags/")
+async def add_tags(note_id: int) -> NoteResponse:
+    pass # TODO
+
+@app.delete("/notes/{note_id}/tags/{tag_id}/")
+async def delete_tag_from_note(note_id: int, tag_id: int) -> NoteResponse:
+    pass # TODO
